@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网络安全管控系统 - 学习课程</title>
+    <link rel="stylesheet" href="assets/css/common.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:"Microsoft YaHei","Segoe UI",Tahoma,Geneva,Verdana,sans-serif;background:#f8fafc;color:#1e293b;line-height:1.6}
+        .header{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;padding:0 20px;position:fixed;top:0;left:0;right:0;height:60px;display:flex;align-items:center;z-index:1000;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+        .main{max-width:1200px;margin:90px auto 40px;padding:0 24px}
+        .title{font-size:24px;font-weight:700;margin-bottom:16px}
+        .card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.05);padding:20px;margin-bottom:16px}
+        .progress{height:8px;background:#f1f5f9;border-radius:6px;overflow:hidden}
+        .bar{height:100%;background:linear-gradient(135deg,#1e3a8a,#3b82f6);width:0%}
+        .actions{display:flex;gap:8px}
+        .btn{padding:10px 16px;border:none;border-radius:8px;font-weight:600;cursor:pointer}
+        .btn-primary{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff}
+        .btn-light{background:#fff;border:1px solid #d1d5db;color:#374151}
+        .content{min-height:260px;color:#374151}
+    </style>
+</head>
+<body>
+    <div class="header">课程学习</div>
+    <main class="main">
+        <div class="title" id="courseTitle">课程内容</div>
+        <section class="card">
+            <div class="lesson-header" style="margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid #e5e7eb;">
+                <h3 id="lessonTitle" style="font-size:20px;font-weight:600;color:#1e293b;margin-bottom:8px;">第一章：网络威胁概述</h3>
+                <div style="display:flex;gap:16px;font-size:14px;color:#64748b;">
+                    <span>时长: <span id="lessonDuration">15分钟</span></span>
+                    <span>章节: <span id="lessonNumber">1/5</span></span>
+                </div>
+            </div>
+            
+            <div class="lesson-content" id="lessonContent" style="min-height:300px;margin-bottom:20px;">
+                <div style="background:#f8fafc;padding:20px;border-radius:8px;margin-bottom:16px;">
+                    <h4 style="color:#1e293b;margin-bottom:12px;">学习目标</h4>
+                    <ul style="color:#64748b;line-height:1.6;margin:0;padding-left:20px;">
+                        <li>了解网络安全的基本概念和重要性</li>
+                        <li>识别常见的网络威胁类型</li>
+                        <li>掌握基本的防护措施和最佳实践</li>
+                    </ul>
+                </div>
+                
+                <div style="margin-bottom:20px;">
+                    <h4 style="color:#1e293b;margin-bottom:12px;">核心内容</h4>
+                    <div id="lessonText" style="color:#374151;line-height:1.8;font-size:15px;">
+                        网络安全是指保护网络系统、网络设备和网络数据免受未经授权的访问、使用、泄露、破坏、修改或销毁的技术和管理措施。随着互联网的快速发展，网络安全已成为现代社会不可或缺的重要组成部分。
+                    </div>
+                </div>
+                
+                <div id="lessonImage" style="text-align:center;margin:20px 0;">
+                    <div style="width:100%;max-width:600px;height:300px;background:linear-gradient(135deg,#e0f2fe,#b3e5fc);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#0277bd;font-size:16px;margin:0 auto;">
+                        网络安全架构图
+                    </div>
+                </div>
+                
+                <div style="background:#f0f9ff;padding:16px;border-radius:8px;border-left:4px solid #3b82f6;">
+                    <h5 style="color:#1e40af;margin-bottom:8px;">💡 重要提示</h5>
+                    <p style="color:#1e40af;margin:0;font-size:14px;">网络安全是一个持续的过程，需要定期更新安全策略和防护措施。</p>
+                </div>
+            </div>
+            
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:16px;border-top:1px solid #e5e7eb;">
+                <div style="font-size:12px;color:#64748b">进度 <span id="pct">0%</span></div>
+                <div class="progress" style="flex:1;margin:0 12px"><div class="bar" id="bar"></div></div>
+                <div class="actions">
+                    <button class="btn btn-light" onclick="history.back()">返回</button>
+                    <button class="btn btn-primary" id="next">下一节</button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script>
+        // 丰富的课程内容数据
+        const lessons = [
+            {
+                title: '第一章：网络威胁概述',
+                duration: '15分钟',
+                objectives: [
+                    '了解网络安全的基本概念和重要性',
+                    '识别常见的网络威胁类型',
+                    '掌握基本的防护措施和最佳实践'
+                ],
+                content: '网络安全是指保护网络系统、网络设备和网络数据免受未经授权的访问、使用、泄露、破坏、修改或销毁的技术和管理措施。随着互联网的快速发展，网络安全已成为现代社会不可或缺的重要组成部分。',
+                image: '网络安全架构图',
+                tip: '网络安全是一个持续的过程，需要定期更新安全策略和防护措施。'
+            },
+            {
+                title: '第二章：身份与访问管理',
+                duration: '20分钟',
+                objectives: [
+                    '理解身份认证的重要性',
+                    '掌握密码安全策略',
+                    '了解多因素认证机制'
+                ],
+                content: '身份与访问管理（IAM）是网络安全的核心组成部分，它确保只有授权用户才能访问特定的系统和数据。强密码策略和多因素认证是保护账户安全的关键措施。',
+                image: '身份认证流程图',
+                tip: '定期更换密码并启用多因素认证可以大大降低账户被盗的风险。'
+            },
+            {
+                title: '第三章：终端安全与补丁管理',
+                duration: '18分钟',
+                objectives: [
+                    '了解终端安全的重要性',
+                    '掌握补丁管理策略',
+                    '学习终端防护最佳实践'
+                ],
+                content: '终端设备是网络攻击的主要入口点，因此终端安全至关重要。及时安装安全补丁、使用防病毒软件和配置防火墙是保护终端的基本措施。',
+                image: '终端安全防护体系',
+                tip: '建立自动化的补丁管理系统，确保所有设备都能及时获得安全更新。'
+            },
+            {
+                title: '第四章：网络分段与防护',
+                duration: '22分钟',
+                objectives: [
+                    '理解网络分段的概念',
+                    '掌握WAF、IDS、IPS的作用',
+                    '学习网络防护策略'
+                ],
+                content: '网络分段是将网络划分为多个独立的区域，限制攻击者在网络中的横向移动。WAF、IDS、IPS等安全设备提供了多层防护，有效阻止恶意流量。',
+                image: '网络分段架构图',
+                tip: '合理的网络分段可以限制攻击范围，提高整体安全性。'
+            },
+            {
+                title: '第五章：日志审计与安全运营',
+                duration: '25分钟',
+                objectives: [
+                    '了解日志审计的重要性',
+                    '掌握安全运营流程',
+                    '学习事件响应机制'
+                ],
+                content: '日志审计是安全运营的基础，通过分析系统日志可以发现潜在的安全威胁。建立完善的安全运营流程和事件响应机制，能够快速应对安全事件。',
+                image: '安全运营流程图',
+                tip: '定期审查安全日志，建立安全事件响应预案，提高安全运营效率。'
+            }
+        ];
+
+        let currentLesson = 0;
+        const bar = document.getElementById('bar');
+        const pct = document.getElementById('pct');
+        const next = document.getElementById('next');
+        const courseTitle = document.getElementById('courseTitle');
+        const lessonTitle = document.getElementById('lessonTitle');
+        const lessonDuration = document.getElementById('lessonDuration');
+        const lessonNumber = document.getElementById('lessonNumber');
+        const lessonText = document.getElementById('lessonText');
+        const lessonImage = document.getElementById('lessonImage');
+
+        // 加载当前课程信息
+        function loadCourseInfo() {
+            const courseId = localStorage.getItem('currentCourseId');
+            if (courseId) {
+                const courses = JSON.parse(localStorage.getItem('courses') || '[]');
+                const course = courses.find(c => c.id == courseId);
+                if (course) {
+                    courseTitle.textContent = course.name;
+                }
+            }
+        }
+
+        // 更新课程内容
+        function updateLesson() {
+            const lesson = lessons[currentLesson];
+            const progress = Math.round((currentLesson / (lessons.length - 1)) * 100);
+            
+            bar.style.width = progress + '%';
+            pct.textContent = progress + '%';
+            lessonTitle.textContent = lesson.title;
+            lessonDuration.textContent = lesson.duration;
+            lessonNumber.textContent = `${currentLesson + 1}/${lessons.length}`;
+            
+            // 更新学习目标
+            const objectivesList = document.querySelector('.lesson-content ul');
+            objectivesList.innerHTML = lesson.objectives.map(obj => `<li>${obj}</li>`).join('');
+            
+            // 更新核心内容
+            lessonText.textContent = lesson.content;
+            
+            // 更新图片
+            const imageDiv = lessonImage.querySelector('div');
+            imageDiv.textContent = lesson.image;
+            
+            // 更新重要提示
+            const tipDiv = document.querySelector('.lesson-content .background\\#f0f9ff');
+            if (tipDiv) {
+                tipDiv.querySelector('p').textContent = lesson.tip;
+            }
+            
+            // 更新按钮文本
+            if (currentLesson === lessons.length - 1) {
+                next.textContent = '完成课程';
+            } else {
+                next.textContent = '下一节';
+            }
+        }
+
+        // 下一节按钮事件
+        next.addEventListener('click', () => {
+            if (currentLesson < lessons.length - 1) {
+                currentLesson++;
+                updateLesson();
+            } else {
+                // 更新课程进度
+                const courseId = localStorage.getItem('currentCourseId');
+                if (courseId) {
+                    const courses = JSON.parse(localStorage.getItem('courses') || '[]');
+                    const courseIndex = courses.findIndex(c => c.id == courseId);
+                    if (courseIndex !== -1) {
+                        courses[courseIndex].progress = 100;
+                        localStorage.setItem('courses', JSON.stringify(courses));
+                    }
+                }
+                
+                alert('恭喜完成课程！');
+                history.back();
+            }
+        });
+
+        // 初始化
+        loadCourseInfo();
+        updateLesson();
+    </script>
+</body>
+</html>
+

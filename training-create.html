@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网络安全管控系统 - 创建课程</title>
+    <link rel="stylesheet" href="assets/css/common.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:"Microsoft YaHei","Segoe UI",Tahoma,Geneva,Verdana,sans-serif;background:#f8fafc;color:#1e293b;line-height:1.6}
+        .header{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;padding:0 20px;position:fixed;top:0;left:0;right:0;height:60px;display:flex;align-items:center;z-index:1000;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+        .main{max-width:1200px;margin:90px auto 40px;padding:0 24px}
+        .title{font-size:24px;font-weight:700;margin-bottom:16px}
+        .card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.05);padding:20px;margin-bottom:16px}
+        .form{display:grid;grid-template-columns:1fr;gap:12px}
+        .row{display:grid;grid-template-columns:140px 1fr;align-items:center;gap:12px}
+        label{color:#64748b;font-size:14px}
+        .input,.textarea,select{padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;background:#fff}
+        .textarea{min-height:120px}
+        .actions{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+        .btn{padding:10px 16px;border:none;border-radius:8px;font-weight:600;cursor:pointer}
+        .btn-primary{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff}
+        .btn-light{background:#fff;border:1px solid #d1d5db;color:#374151}
+    </style>
+</head>
+<body>
+    <div class="header">创建课程</div>
+    <main class="main">
+        <div class="title">新建培训课程</div>
+        <section class="card">
+            <div class="form">
+                <div class="row"><label>课程名称</label><input class="input" id="cName" placeholder="如：网络安全基础入门"></div>
+                <div class="row"><label>课程分类</label><select id="cCat"><option>基础安全</option><option>高级安全</option><option>合规培训</option><option>应急响应</option></select></div>
+                <div class="row"><label>课程时长</label><input class="input" id="cDur" placeholder="如：2小时"></div>
+                <div class="row" style="align-items:start"><label>课程简介</label><textarea class="textarea" id="cDesc" placeholder="课程简介..."></textarea></div>
+                <div class="row" style="align-items:start"><label>课程封面</label>
+                    <div style="display:flex;flex-direction:column;gap:8px;">
+                        <input class="input" id="cCover" type="file" accept="image/*">
+                        <div id="coverPreview" style="width:200px;height:120px;background:#f1f5f9;border:2px dashed #d1d5db;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:14px;">预览封面</div>
+                    </div>
+                </div>
+                <div class="row" style="align-items:start"><label>课程附件</label>
+                    <input class="input" id="cFile" type="file" multiple accept=".pdf,.ppt,.pptx,.mp4,.avi,.mov">
+                </div>
+                <div class="row" style="align-items:start"><label>课程章节</label>
+                    <div id="chaptersContainer" style="display:flex;flex-direction:column;gap:8px;">
+                        <div class="chapter-item" style="display:flex;gap:8px;align-items:center;">
+                            <input class="input" placeholder="章节标题" style="flex:1;">
+                            <input class="input" placeholder="时长(分钟)" style="width:100px;">
+                            <button type="button" class="btn btn-light" onclick="removeChapter(this)" style="padding:8px 12px;">删除</button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-light" onclick="addChapter()" style="margin-top:8px;padding:8px 16px;">添加章节</button>
+                </div>
+            </div>
+            <div class="actions">
+                <button class="btn btn-light" onclick="history.back()">取消</button>
+                <button class="btn btn-primary" id="saveBtn">保存并返回</button>
+            </div>
+        </section>
+    </main>
+    <script>
+        // 添加章节
+        function addChapter() {
+            const container = document.getElementById('chaptersContainer');
+            const chapterDiv = document.createElement('div');
+            chapterDiv.className = 'chapter-item';
+            chapterDiv.style.cssText = 'display:flex;gap:8px;align-items:center;';
+            chapterDiv.innerHTML = `
+                <input class="input" placeholder="章节标题" style="flex:1;">
+                <input class="input" placeholder="时长(分钟)" style="width:100px;">
+                <button type="button" class="btn btn-light" onclick="removeChapter(this)" style="padding:8px 12px;">删除</button>
+            `;
+            container.appendChild(chapterDiv);
+        }
+
+        // 删除章节
+        function removeChapter(btn) {
+            const container = document.getElementById('chaptersContainer');
+            if (container.children.length > 1) {
+                btn.parentElement.remove();
+            } else {
+                alert('至少需要保留一个章节');
+            }
+        }
+
+        // 封面预览
+        document.getElementById('cCover').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            const preview = document.getElementById('coverPreview');
+            
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.innerHTML = `<img src="${e.target.result}" style="width:100%;height:100%;object-fit:cover;border-radius:6px;">`;
+                };
+                reader.readAsDataURL(file);
+            } else {
+                preview.innerHTML = '预览封面';
+            }
+        });
+
+        // 保存课程
+        document.getElementById('saveBtn').addEventListener('click', function() {
+            const name = document.getElementById('cName').value.trim();
+            const category = document.getElementById('cCat').value;
+            const duration = document.getElementById('cDur').value.trim();
+            const description = document.getElementById('cDesc').value.trim();
+            const cover = document.getElementById('cCover').files[0];
+            const files = document.getElementById('cFile').files;
+            
+            if (!name) {
+                alert('请填写课程名称');
+                return;
+            }
+            
+            if (!duration) {
+                alert('请填写课程时长');
+                return;
+            }
+            
+            if (!description) {
+                alert('请填写课程简介');
+                return;
+            }
+
+            // 验证附件格式
+            if (files.length) {
+                const invalid = Array.from(files).some(f => !/(pdf|ppt|pptx|mp4|avi|mov)$/i.test(f.name));
+                if (invalid) {
+                    alert('仅支持PDF/PPT/视频文件');
+                    return;
+                }
+            }
+
+            // 收集章节信息
+            const chapters = [];
+            const chapterItems = document.querySelectorAll('.chapter-item');
+            chapterItems.forEach((item, index) => {
+                const title = item.querySelector('input[placeholder="章节标题"]').value.trim();
+                const duration = item.querySelector('input[placeholder="时长(分钟)"]').value.trim();
+                if (title && duration) {
+                    chapters.push({
+                        id: index + 1,
+                        title: title,
+                        duration: duration
+                    });
+                }
+            });
+
+            if (chapters.length === 0) {
+                alert('请至少添加一个章节');
+                return;
+            }
+
+            // 创建课程对象
+            const course = {
+                id: Date.now(),
+                name: name,
+                category: category,
+                duration: duration,
+                description: description,
+                cover: cover ? cover.name : null,
+                attachments: Array.from(files).map(f => f.name),
+                chapters: chapters,
+                createdAt: new Date().toISOString(),
+                progress: 0,
+                status: 'draft'
+            };
+
+            // 保存到localStorage（模拟后端存储）
+            let courses = JSON.parse(localStorage.getItem('courses') || '[]');
+            courses.push(course);
+            localStorage.setItem('courses', JSON.stringify(courses));
+
+            alert('课程已创建成功！');
+            window.location.href = 'training.html';
+        });
+    </script>
+</body>
+</html>
+

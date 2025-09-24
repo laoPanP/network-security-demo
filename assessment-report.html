@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"><!-- UTF-8 字符编码 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><!-- 视口配置 -->
+    <title>网络安全管控系统 - 安全评估报告</title><!-- 页面标题 -->
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Microsoft YaHei','Segoe UI',Tahoma,Geneva,Verdana,sans-serif; background:#f8fafc; color:#1e293b; line-height:1.6; }
+
+        .header { background: linear-gradient(135deg,#1e3a8a,#3b82f6); color:#fff; padding:0 20px; box-shadow:0 2px 10px rgba(0,0,0,.1); position:fixed; top:0; left:0; right:0; z-index:1000; }
+        .header-content { display:flex; justify-content:space-between; align-items:center; height:60px; max-width:1920px; margin:0 auto; }
+        .logo { display:flex; align-items:center; gap:12px; }
+        .logo-icon { width:40px; height:40px; border-radius:8px; background:rgba(255,255,255,.2); display:flex; align-items:center; justify-content:center; font-size:20px; }
+
+        .sidebar { position:fixed; top:60px; left:0; width:250px; height:calc(100vh - 60px); background:#fff; box-shadow:2px 0 10px rgba(0,0,0,.1); overflow-y:auto; z-index:999; }
+        .nav-menu { list-style:none; padding:20px 0; }
+        .nav-link { display:flex; align-items:center; gap:12px; padding:12px 20px; color:#64748b; text-decoration:none; border-left:3px solid transparent; transition:.3s; }
+        .nav-link:hover { background:#f1f5f9; color:#1e3a8a; border-left-color:#3b82f6; }
+        .nav-link.active { background:#eff6ff; color:#1e3a8a; border-left-color:#1e3a8a; font-weight:600; }
+
+        .main-content { margin-left:250px; margin-top:60px; padding:30px; min-height:calc(100vh - 60px); }
+        .page-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:30px; }
+        .page-title { font-size:28px; font-weight:700; color:#1e293b; margin-bottom:6px; }
+        .btn { padding:10px 20px; border:none; border-radius:8px; font-size:14px; font-weight:600; cursor:pointer; transition:.3s; display:inline-flex; align-items:center; gap:8px; }
+        .btn-primary { background:linear-gradient(135deg,#1e3a8a,#3b82f6); color:#fff; }
+        .btn-secondary { background:#fff; color:#64748b; border:1px solid #d1d5db; }
+        .btn-success { background:linear-gradient(135deg,#059669,#10b981); color:#fff; }
+
+        .report-header { background:#fff; border-radius:12px; padding:30px; margin-bottom:30px; box-shadow:0 2px 10px rgba(0,0,0,.05); border:1px solid #e2e8f0; }
+        .report-title { font-size:32px; font-weight:700; color:#1e293b; margin-bottom:16px; text-align:center; }
+        .report-subtitle { font-size:18px; color:#64748b; text-align:center; margin-bottom:26px; }
+        .report-meta { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px; }
+        .meta-item { background:#f8fafc; border-radius:8px; padding:16px; text-align:center; }
+        .meta-label { font-size:12px; color:#64748b; font-weight:500; margin-bottom:4px; }
+        .meta-value { font-size:16px; font-weight:600; color:#1e293b; }
+
+        .card { background:#fff; border-radius:12px; padding:24px; margin-bottom:24px; border:1px solid #e2e8f0; box-shadow:0 2px 10px rgba(0,0,0,.05); }
+        .card-title { font-size:20px; font-weight:600; color:#1e293b; margin-bottom:16px; }
+
+        .stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; }
+        .stat { background:#f8fafc; border-left:4px solid; padding:18px; border-radius:8px; text-align:center; }
+        .stat.critical { border-left-color:#dc2626; }
+        .stat.high { border-left-color:#ea580c; }
+        .stat.medium { border-left-color:#eab308; }
+        .stat.low { border-left-color:#22c55e; }
+        .num { font-size:28px; font-weight:700; margin-bottom:6px; }
+        .lbl { font-size:14px; color:#64748b; }
+
+        .vuln-item { background:#f8fafc; border-left:4px solid; padding:16px; border-radius:8px; margin-bottom:12px; }
+        .vuln-item.critical { border-left-color:#dc2626; }
+        .vuln-item.high { border-left-color:#ea580c; }
+        .vuln-item.medium { border-left-color:#eab308; }
+        .vuln-item.low { border-left-color:#22c55e; }
+        .vuln-hd { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px; }
+        .vuln-title { font-size:16px; font-weight:600; color:#1e293b; }
+        .badge { padding:4px 8px; border-radius:6px; font-size:12px; font-weight:600; }
+        .b-critical { background:#fee2e2; color:#991b1b; }
+        .b-high { background:#fed7aa; color:#c2410c; }
+        .b-medium { background:#fef3c7; color:#92400e; }
+        .b-low { background:#dcfce7; color:#166534; }
+
+        @media (max-width: 768px) { .sidebar{transform:translateX(-100%);} .main-content{margin-left:0;} }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">📄</div>
+                <div class="logo-text">
+                    <h1>网络安全管控系统</h1>
+                    <p>Network Security Management</p>
+                </div>
+            </div>
+            <div></div>
+        </div>
+    </header>
+
+    <nav class="sidebar">
+        <ul class="nav-menu">
+            <li><a class="nav-link" href="dashboard.html">📊 仪表板</a></li>
+            <li><a class="nav-link" href="assets.html">🖥️ 资产管理</a></li>
+            <li><a class="nav-link" href="training.html">📚 安全培训</a></li>
+            <li><a class="nav-link" href="penetration.html">🔍 渗透测试</a></li>
+            <li><a class="nav-link active" href="assessment.html">📋 安全评估</a></li>
+            <li><a class="nav-link" href="incident.html">🚨 应急响应</a></li>
+            <li><a class="nav-link" href="drill.html">🎯 应急演练</a></li>
+            <li><a class="nav-link" href="settings.html">⚙️ 系统管理</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="page-header">
+            <div>
+                <div class="page-title">安全评估报告</div>
+                <div style="color:#64748b">Web应用安全评估 - 综合报告</div>
+            </div>
+            <div>
+                <button class="btn btn-secondary" onclick="history.back()">← 返回详情</button>
+                <button class="btn btn-success" onclick="alert('正在导出PDF...')">📄 导出PDF</button>
+                <button class="btn btn-primary" onclick="alert('正在发送邮件...')">📧 发送报告</button>
+            </div>
+        </div>
+
+        <section class="report-header">
+            <div class="report-title">安全评估报告</div>
+            <div class="report-subtitle">基于ISO 27001 / 等保2.0 / OWASP ASVS 的综合评估</div>
+            <div class="report-meta">
+                <div class="meta-item"><div class="meta-label">评估对象</div><div class="meta-value">www.example.com</div></div>
+                <div class="meta-item"><div class="meta-label">评估日期</div><div class="meta-value">2024-01-15</div></div>
+                <div class="meta-item"><div class="meta-label">评估类型</div><div class="meta-value">安全风险评估</div></div>
+                <div class="meta-item"><div class="meta-label">评估团队</div><div class="meta-value">安全团队</div></div>
+                <div class="meta-item"><div class="meta-label">报告版本</div><div class="meta-value">v1.0</div></div>
+                <div class="meta-item"><div class="meta-label">报告状态</div><div class="meta-value">已完成</div></div>
+                <!-- 新增：综合评分与等级 -->
+                <div class="meta-item"><div class="meta-label">综合评分</div><div class="meta-value">86 / 100</div></div>
+                <div class="meta-item"><div class="meta-label">等级评语</div><div class="meta-value">良好（可通过短期整改达到优秀）</div></div>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-title">执行摘要</div>
+            <p>本次评估覆盖应用、数据库、主机与网络边界四个层面。依据行业标准进行差距分析与风险评估，输出整改建议与优先级，整体评分 86/100，风险水平中等。</p>
+        </section>
+
+        <!-- 新增：评分与评语详情 -->
+        <section class="card">
+            <div class="card-title">评分与等级</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+                <div class="meta-item">
+                    <div class="meta-label">综合评分</div>
+                    <div class="meta-value" style="font-size:24px">86 / 100</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">评分方法</div>
+                    <div class="meta-value">控制符合度×权重 加权求和</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">等级划分</div>
+                    <div class="meta-value">≥90 优秀｜80-89 良好｜70-79 合格｜<70 待改进</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">评语</div>
+                    <div class="meta-value">整体安全能力良好，重点补齐MFA与账户最小权限</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 新增：各控制域得分（示例数据） -->
+        <section class="card">
+            <div class="card-title">各控制域得分</div>
+            <div class="stats-grid">
+                <div class="stat" style="border-left-color:#3b82f6"><div class="num">82</div><div class="lbl">访问控制</div></div>
+                <div class="stat" style="border-left-color:#8b5cf6"><div class="num">76</div><div class="lbl">密码与密钥</div></div>
+                <div class="stat" style="border-left-color:#06b6d4"><div class="num">88</div><div class="lbl">日志与审计</div></div>
+                <div class="stat" style="border-left-color:#10b981"><div class="num">90</div><div class="lbl">业务连续性</div></div>
+                <div class="stat" style="border-left-color:#f59e0b"><div class="num">74</div><div class="lbl">变更配置</div></div>
+                <div class="stat" style="border-left-color:#ef4444"><div class="num">79</div><div class="lbl">供应链安全</div></div>
+            </div>
+            <!-- 注：可后续替换为雷达图/柱状图，此处为原型占位表现各域得分 -->
+        </section>
+
+        <section class="card">
+            <div class="card-title">漏洞/问题统计</div>
+            <div class="stats-grid">
+                <div class="stat critical"><div class="num">2</div><div class="lbl">严重</div></div>
+                <div class="stat high"><div class="num">6</div><div class="lbl">高危</div></div>
+                <div class="stat medium"><div class="num">11</div><div class="lbl">中危</div></div>
+                <div class="stat low"><div class="num">8</div><div class="lbl">低危</div></div>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-title">重点问题明细</div>
+            <div class="vuln-item critical">
+                <div class="vuln-hd">
+                    <div class="vuln-title">缺少多因素认证（MFA）</div>
+                    <div class="badge b-critical">严重</div>
+                </div>
+                <div>高权限账户缺少MFA，存在被暴力破解与凭据填充的高风险。</div>
+                <div><b>建议：</b>引入MFA，优先覆盖管理员与关键岗位用户。</div>
+            </div>
+            <div class="vuln-item high">
+                <div class="vuln-hd">
+                    <div class="vuln-title">数据库账户共享与最小权限不足</div>
+                    <div class="badge b-high">高危</div>
+                </div>
+                <div>多个系统共享DB账户，权限范围过大，审计追踪困难。</div>
+                <div><b>建议：</b>实施最小权限与账号分离，完成账户清查与授权收敛。</div>
+            </div>
+            <div class="vuln-item medium">
+                <div class="vuln-hd">
+                    <div class="vuln-title">敏感日志未完全脱敏</div>
+                    <div class="badge b-medium">中危</div>
+                </div>
+                <div>登录IP、邮箱等敏感字段在部分日志中明文保留。</div>
+                <div><b>建议：</b>完善日志脱敏策略，统一日志采集与集中存储。</div>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-title">总体建议</div>
+            <ul style="margin-left:18px">
+                <li>优先整改严重/高危项：上线MFA、账户分离与权限收敛。</li>
+                <li>完善日志集中、脱敏与审计告警，提升可观测性。</li>
+                <li>建立配置基线、引入变更审批，纳入持续合规检查。</li>
+                <li>定期复评，纳入安全KPI，形成闭环治理。</li>
+            </ul>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded',()=>{
+            // 预留交互脚本位置：导出/发送与权限校验等
+        });
+    </script>
+</body>
+</html>
+

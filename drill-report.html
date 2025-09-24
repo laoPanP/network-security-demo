@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网络安全管控系统 - 演练报告</title>
+    <style>
+        * { margin:0; padding:0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei","Segoe UI",Tahoma,Geneva,Verdana,sans-serif; background:#f8fafc; color:#1e293b; line-height:1.6; }
+        .header { background: linear-gradient(135deg,#1e3a8a,#3b82f6); color:#fff; padding:0 20px; position:fixed; top:0; left:0; right:0; height:60px; display:flex; align-items:center; z-index:1000; box-shadow:0 2px 10px rgba(0,0,0,.1); }
+        .container { max-width: 1400px; margin: 80px auto 40px; padding: 0 24px; }
+        .page-actions { display:flex; gap:12px; justify-content:flex-end; margin-bottom:16px; }
+        .btn { padding:10px 16px; border:none; border-radius:8px; font-size:14px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:8px; }
+        .btn-primary { background:linear-gradient(135deg,#1e3a8a,#3b82f6); color:#fff; }
+        .btn-secondary { background:#fff; color:#64748b; border:1px solid #d1d5db; }
+        .card { background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:20px; margin-bottom:18px; box-shadow:0 2px 8px rgba(0,0,0,.05); }
+        .title { font-size:28px; font-weight:700; text-align:center; margin-bottom:8px; }
+        .subtitle { text-align:center; color:#64748b; margin-bottom:20px; }
+        .meta { display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+        .meta-item{ background:#f8fafc; border-radius:8px; padding:12px; text-align:center; }
+        .meta-label{ font-size:12px; color:#64748b; margin-bottom:4px; }
+        .meta-value{ font-size:16px; font-weight:600; }
+        .section-title{ font-size:18px; font-weight:600; margin-bottom:12px; }
+        .grid{ display:grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+        .kpi{ background:#f8fafc; border-left:4px solid #3b82f6; border-radius:8px; padding:12px; text-align:center; }
+        .kpi-num{ font-size:22px; font-weight:700; }
+        .kpi-lbl{ font-size:12px; color:#64748b; }
+        .list{ margin-left:18px; }
+        .score-badges{ display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+        .badge{ background:#f8fafc; border-radius:8px; padding:12px; }
+        .score{ font-size:22px; font-weight:700; }
+    </style>
+    </head>
+    <body>
+        <div class="header">
+            <div style="font-weight:700;">网络安全管控系统 · 演练报告</div>
+        </div>
+        <div class="container">
+            <div class="page-actions">
+                <button class="btn btn-secondary" onclick="history.back()">← 返回</button>
+                <button class="btn btn-secondary" onclick="alert('正在生成PDF...')">📄 导出PDF</button>
+                <button class="btn btn-primary" onclick="alert('已发送报告邮件')">📧 发送报告</button>
+            </div>
+
+            <div class="card">
+                <div class="title">应急演练报告</div>
+                <div class="subtitle">恶意软件清除演练 · 2024-01-15</div>
+                <div class="meta">
+                    <div class="meta-item"><div class="meta-label">演练编号</div><div class="meta-value">DR-2024-015</div></div>
+                    <div class="meta-item"><div class="meta-label">演练类型</div><div class="meta-value">恶意软件防护</div></div>
+                    <div class="meta-item"><div class="meta-label">执行时间</div><div class="meta-value">09:00 - 10:00</div></div>
+                    <div class="meta-item"><div class="meta-label">负责人</div><div class="meta-value">张三</div></div>
+                    <div class="meta-item"><div class="meta-label">参与人数</div><div class="meta-value">15</div></div>
+                    <div class="meta-item"><div class="meta-label">报告版本</div><div class="meta-value">v1.0</div></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="section-title">执行摘要</div>
+                <p>本次演练围绕“恶意软件清除”主题，对终端隔离、恶意行为阻断、清除修复、恢复验证等环节进行了完整演练。总体表现良好，响应及时、协同顺畅，业务影响可控。</p>
+                <ul class="list">
+                    <li>发现-响应-恢复全链路打通，关键环节平均用时优于目标</li>
+                    <li>发现2项流程优化点，形成3条后续整改任务</li>
+                    <li>综合评分：95/100（优秀）</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="section-title">指标统计</div>
+                <div class="grid">
+                    <div class="kpi"><div class="kpi-num">6 分钟</div><div class="kpi-lbl">告警确认时间</div></div>
+                    <div class="kpi"><div class="kpi-num">15 分钟</div><div class="kpi-lbl">响应启动时间</div></div>
+                    <div class="kpi"><div class="kpi-num">60 分钟</div><div class="kpi-lbl">完全恢复时间</div></div>
+                    <div class="kpi"><div class="kpi-num">95 分</div><div class="kpi-lbl">综合评分</div></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="section-title">过程回顾</div>
+                <ol class="list">
+                    <li>EDR告警触发，SOC确认事件等级并升级</li>
+                    <li>技术组到位，隔离感染终端并封禁恶意连接</li>
+                    <li>查杀与修复，恢复网络接入并验证业务正常</li>
+                    <li>收集证据与日志，形成演练记录与材料</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <div class="section-title">评分与等级</div>
+                <div class="score-badges">
+                    <div class="badge"><div>组织响应</div><div class="score">96</div><div style="color:#64748b">指挥调度、沟通到位</div></div>
+                    <div class="badge"><div>技术处置</div><div class="score">94</div><div style="color:#64748b">隔离、清除高效</div></div>
+                    <div class="badge"><div>沟通协同</div><div class="score">95</div><div style="color:#64748b">跨团队配合良好</div></div>
+                    <div class="badge"><div>合规通报</div><div class="score">92</div><div style="color:#64748b">记录完整、留痕充分</div></div>
+                    <div class="badge"><div>恢复验证</div><div class="score">97</div><div style="color:#64748b">业务回归验证全面</div></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="section-title">问题与整改建议</div>
+                <ul class="list">
+                    <li>补丁管理需要加强：统一推送策略并强制窗口</li>
+                    <li>通讯录与通报流程需更新：确保联系人与流程时效</li>
+                    <li>优化EDR规则：降低误报、提升检测灵敏度</li>
+                </ul>
+            </div>
+        </div>
+        <script>document.addEventListener('DOMContentLoaded',()=>{});</script>
+    </body>
+    </html>
+

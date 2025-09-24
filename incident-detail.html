@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网络安全管控系统 - 安全事件详情</title>
+    <link rel="stylesheet" href="assets/css/common.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Microsoft YaHei','Segoe UI',Tahoma,Geneva,Verdana,sans-serif; background:#f8fafc; color:#1e293b; line-height:1.6; }
+
+        .header { background: linear-gradient(135deg, #1e3a8a, #3b82f6); color:#fff; padding:0 20px; box-shadow:0 2px 10px rgba(0,0,0,.1); position:fixed; top:0; left:0; right:0; z-index:1000; }
+        .header-content { display:flex; justify-content:space-between; align-items:center; height:60px; max-width:1920px; margin:0 auto; }
+        .logo { display:flex; align-items:center; gap:12px; }
+        .logo-icon { width:40px; height:40px; border-radius:8px; background:rgba(255,255,255,.2); display:flex; align-items:center; justify-content:center; font-size:20px; }
+
+        .sidebar { position:fixed; top:60px; left:0; width:250px; height:calc(100vh - 60px); background:#fff; box-shadow:2px 0 10px rgba(0,0,0,.1); overflow-y:auto; z-index:999; }
+        .nav-menu { list-style:none; padding:20px 0; }
+        .nav-link { display:flex; align-items:center; gap:12px; padding:12px 20px; color:#64748b; text-decoration:none; border-left:3px solid transparent; transition:.3s; }
+        .nav-link:hover { background:#f1f5f9; color:#1e3a8a; border-left-color:#3b82f6; }
+        .nav-link.active { background:#eff6ff; color:#1e3a8a; border-left-color:#1e3a8a; font-weight:600; }
+
+        .main { margin-left:250px; margin-top:60px; padding:30px; min-height:calc(100vh - 60px); }
+        .page-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; }
+        .page-title { font-size:28px; font-weight:700; }
+        .sub { color:#64748b; font-size:14px; }
+
+        .btn { padding:10px 16px; border:none; border-radius:8px; font-size:14px; font-weight:600; cursor:pointer; transition:.2s; display:inline-flex; align-items:center; gap:8px; }
+        .btn-primary { background:linear-gradient(135deg,#1e3a8a,#3b82f6); color:#fff; }
+        .btn-secondary { background:#fff; color:#64748b; border:1px solid #d1d5db; }
+        .btn-danger { background:linear-gradient(135deg,#dc2626,#ef4444); color:#fff; }
+        .btn-warning { background:linear-gradient(135deg,#ea580c,#f97316); color:#fff; }
+        .btn-success { background:linear-gradient(135deg,#059669,#10b981); color:#fff; }
+
+        .card { background:#fff; border:1px solid #e2e8f0; box-shadow:0 2px 8px rgba(0,0,0,.05); border-radius:12px; padding:20px; margin-bottom:18px; }
+        .card-title { font-size:18px; font-weight:600; margin-bottom:12px; }
+        .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+        .item { background:#f8fafc; border-radius:8px; padding:12px; }
+        .label { font-size:12px; color:#64748b; margin-bottom:4px; }
+        .value { font-size:16px; font-weight:600; color:#1e293b; }
+
+        .timeline { list-style:none; padding-left:0; }
+        .timeline li { position:relative; padding-left:24px; margin:10px 0; }
+        .timeline li:before { content:""; position:absolute; left:8px; top:6px; width:8px; height:8px; background:#3b82f6; border-radius:50%; }
+
+        .kpi { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+        .kpi-item { background:#f8fafc; border-left:4px solid #3b82f6; border-radius:8px; padding:12px; text-align:center; }
+        .kpi-num { font-size:22px; font-weight:700; }
+        .kpi-lbl { font-size:12px; color:#64748b; }
+
+        .pill { display:inline-block; padding:4px 8px; border-radius:999px; font-size:12px; font-weight:600; }
+        .p-critical { background:#fee2e2; color:#991b1b; }
+        .p-high { background:#fed7aa; color:#c2410c; }
+        .p-medium { background:#fef3c7; color:#92400e; }
+        .p-low { background:#dcfce7; color:#166534; }
+
+        @media (max-width: 768px) { .sidebar{transform:translateX(-100%);} .main{margin-left:0;} }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">🚨</div>
+                <div>
+                    <div style="font-weight:700; font-size:20px;">网络安全管控系统</div>
+                    <div style="font-size:12px; opacity:.85;">Network Security Management</div>
+                </div>
+            </div>
+            <div></div>
+        </div>
+    </header>
+
+    <!-- 左侧导航 -->
+    <nav class="sidebar">
+        <ul class="nav-menu">
+            <li><a class="nav-link" href="dashboard.html">📊 仪表板</a></li>
+            <li><a class="nav-link" href="assets.html">🖥️ 资产管理</a></li>
+            <li><a class="nav-link" href="training.html">📚 安全培训</a></li>
+            <li><a class="nav-link" href="penetration.html">🔍 渗透测试</a></li>
+            <li><a class="nav-link active" href="incident.html">🚨 应急响应</a></li>
+            <li><a class="nav-link" href="drill.html">🎯 应急演练</a></li>
+            <li><a class="nav-link" href="settings.html">⚙️ 系统管理</a></li>
+        </ul>
+    </nav>
+
+    <!-- 主体内容：安全事件详情 -->
+    <main class="main">
+        <div class="page-header">
+            <div>
+                <div class="page-title">安全事件详情 - Web服务器遭受DDoS攻击</div>
+                <div class="sub">事件编号 IR-2024-00031 • 严重等级 <span class="pill p-high">高</span></div>
+            </div>
+            <div>
+                <button class="btn btn-secondary" onclick="history.back()">← 返回列表</button>
+                <button class="btn btn-primary" onclick="alert('已生成事件报告（示例）')">📄 生成报告</button>
+            </div>
+        </div>
+
+        <!-- 基本信息 -->
+        <section class="card">
+            <div class="card-title">基本信息</div>
+            <div class="grid">
+                <div class="item"><div class="label">事件名称</div><div class="value">Web服务器遭受DDoS攻击</div></div>
+                <div class="item"><div class="label">影响资产</div><div class="value">Web服务器-01 (192.168.1.10)</div></div>
+                <div class="item"><div class="label">首次发现时间</div><div class="value">2024-01-15 14:30:25</div></div>
+                <div class="item"><div class="label">当前状态</div><div class="value">调查中</div></div>
+                <div class="item"><div class="label">威胁类型</div><div class="value">网络层DDoS (SYN/UDP Flood)</div></div>
+                <div class="item"><div class="label">受影响范围</div><div class="value">外部访问不可用，内部依赖受影响</div></div>
+            </div>
+        </section>
+
+        <!-- 快速响应：在详情页提供操作入口 -->
+        <section class="card">
+            <div class="card-title">快速响应操作</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
+                <button class="btn btn-danger" onclick="alert('已隔离目标主机（示例）')">🛡️ 隔离系统</button>
+                <button class="btn btn-warning" onclick="alert('已创建深度分析任务（示例）')">🔍 深度分析</button>
+                <button class="btn btn-primary" onclick="alert('已通知团队与值班（示例）')">📞 通知团队</button>
+                <button class="btn btn-success" onclick="alert('已记录关键事件信息（示例）')">📝 记录事件</button>
+            </div>
+        </section>
+
+        <!-- 事件时间线 -->
+        <section class="card">
+            <div class="card-title">时间线（Timeline）</div>
+            <ul class="timeline">
+                <li>14:30 监控告警：外部流量激增（触发DDoS阈值）</li>
+                <li>14:32 SOC 值班确认：来源IP呈多源分布，疑似DDoS</li>
+                <li>14:36 临时WAF规则下发，限流策略启用</li>
+                <li>14:45 与运营商沟通流量清洗，开始牵引</li>
+                <li>15:10 业务逐步恢复，持续观察与取证</li>
+            </ul>
+        </section>
+
+        <!-- 取证与处理 -->
+        <section class="card">
+            <div class="card-title">取证与处置</div>
+            <div class="grid">
+                <div class="item"><div class="label">日志与证据</div><div class="value">防火墙/WAF/负载均衡访问日志、NetFlow、主机系统日志</div></div>
+                <div class="item"><div class="label">临时缓解</div><div class="value">WAF规则、限流策略、黑洞路由</div></div>
+                <div class="item"><div class="label">永久修复</div><div class="value">与运营商建立清洗通道、接入高防、优化容量</div></div>
+                <div class="item"><div class="label">恢复验证</div><div class="value">可用性监测恢复、业务功能回归测试通过</div></div>
+            </div>
+        </section>
+
+        <!-- 根因分析与经验教训 -->
+        <section class="card">
+            <div class="card-title">根因与经验教训</div>
+            <p>攻击源为多地僵尸网络协同，利用SYN/UDP Flood耗尽带宽与会话资源；外网高并发防护能力不足，清洗策略与牵引链路未提前演练。</p>
+        </section>
+
+        <!-- 预防与改进措施 -->
+        <section class="card">
+            <div class="card-title">后续预防与改进</div>
+            <ul style="margin-left:18px;">
+                <li>与运营商签订DDoS清洗服务，建立应急牵引流程与SLA。</li>
+                <li>接入高防/Anycast，部署智能限流与自动化动态策略。</li>
+                <li>开展季度压测与演练，验证容量与响应流程有效性。</li>
+                <li>完善监控指标与阈值，建立分级告警与自动隔离。</li>
+            </ul>
+        </section>
+
+        <!-- 影响评估与KPI -->
+        <section class="card">
+            <div class="card-title">影响评估与KPI</div>
+            <div class="kpi">
+                <div class="kpi-item"><div class="kpi-num">40 分钟</div><div class="kpi-lbl">平均响应时间（MTTR）</div></div>
+                <div class="kpi-item"><div class="kpi-num">2 小时</div><div class="kpi-lbl">平均恢复时间（MTTR服务）</div></div>
+                <div class="kpi-item"><div class="kpi-num">15%</div><div class="kpi-lbl">业务影响比例（峰值）</div></div>
+                <div class="kpi-item"><div class="kpi-num">0</div><div class="kpi-lbl">数据资产损失</div></div>
+            </div>
+        </section>
+
+        <!-- 指标/情报（IOC）与来源 -->
+        <section class="card">
+            <div class="card-title">IOC 与来源</div>
+            <div class="grid">
+                <div class="item"><div class="label">可疑IP</div><div class="value">203.45.67.89 / 45.123.78.90 ...</div></div>
+                <div class="item"><div class="label">指纹/特征</div><div class="value">异常SYN半连接、UDP大包、固定UA</div></div>
+                <div class="item"><div class="label">黑名单策略</div><div class="value">WAF/边界防火墙已下发</div></div>
+            </div>
+        </section>
+
+        <!-- 沟通记录 -->
+        <section class="card">
+            <div class="card-title">沟通与通报</div>
+            <ul class="timeline">
+                <li>15:20 向管理层通报初步情况与影响范围</li>
+                <li>15:35 与运营商开通清洗链路，确认牵引策略</li>
+                <li>16:10 对受影响业务方发布恢复公告（内网）</li>
+            </ul>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded',()=>{
+            const p = new URLSearchParams(location.search);
+            const title = p.get('title');
+            const ttl = document.querySelector('.page-title');
+            if(ttl && title){ ttl.textContent = title; }
+        });
+    </script>
+</body>
+</html>
+

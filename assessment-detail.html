@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"><!-- 设置页面字符编码为UTF-8，保证中文正常显示 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><!-- 视口设置，保证在不同分辨率下基本可读 -->
+    <title>网络安全管控系统 - 安全评估详情</title><!-- 浏览器标签标题 -->
+    <style>
+        /* 全局基础样式重置，消除不同浏览器默认边距差异 */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        /* 页面默认字体、背景与基础文字颜色 */
+        body {
+            font-family: 'Microsoft YaHei', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* 顶部导航条：固定在顶部，渐变背景，阴影分层 */
+        .header {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: #ffffff;
+            padding: 0 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+        }
+
+        /* 顶部内容区域：左右分布，垂直居中，高度60px */
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+            max-width: 1920px; /* 贴近1920宽屏布局 */
+            margin: 0 auto;
+        }
+
+        /* 左侧LOGO区域：图标+文字 */
+        .logo { display: flex; align-items: center; gap: 12px; }
+        .logo-icon {
+            width: 40px; height: 40px; border-radius: 8px;
+            background: rgba(255,255,255,0.2);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px;
+        }
+        .logo-text h1 { font-size: 20px; font-weight: 700; }
+        .logo-text p  { font-size: 12px; opacity: 0.85; }
+
+        /* 侧边栏：固定在左侧，提供主导航 */
+        .sidebar {
+            position: fixed;
+            top: 60px; left: 0;
+            width: 250px; height: calc(100vh - 60px);
+            background: #ffffff;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            overflow-y: auto;
+            z-index: 999;
+        }
+
+        /* 侧边栏菜单列表与链接样式 */
+        .nav-menu { list-style: none; padding: 20px 0; }
+        .nav-item  { margin: 4px 0; }
+        .nav-link  {
+            display: flex; align-items: center; gap: 12px;
+            padding: 12px 20px; text-decoration: none;
+            color: #64748b; border-left: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover { background: #f1f5f9; color: #1e3a8a; border-left-color: #3b82f6; }
+        .nav-link.active { background: #eff6ff; color: #1e3a8a; border-left-color: #1e3a8a; font-weight: 600; }
+
+        /* 主内容区域：为侧边栏与顶部留出空间 */
+        .main-content { margin-left: 250px; margin-top: 60px; padding: 30px; min-height: calc(100vh - 60px); }
+
+        /* 页面抬头：标题+操作按钮 */
+        .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .page-title { font-size: 28px; font-weight: 700; color: #1e293b; margin-bottom: 6px; }
+        .page-sub  { color: #64748b; font-size: 14px; }
+
+        /* 通用按钮样式与不同语义按钮 */
+        .btn { padding: 10px 20px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-primary { background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: #fff; }
+        .btn-secondary { background: #ffffff; color: #64748b; border: 1px solid #d1d5db; }
+        .btn-success { background: linear-gradient(135deg, #059669, #10b981); color: #fff; }
+        .btn-warning { background: linear-gradient(135deg, #ea580c, #f97316); color: #fff; }
+        .btn-danger { background: linear-gradient(135deg, #dc2626, #ef4444); color: #fff; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(30, 58, 138, 0.3); }
+        .btn-secondary:hover { background: #f9fafb; border-color: #9ca3af; }
+        .btn-success:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(5, 150, 105, 0.3); }
+        .btn-warning:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(234, 88, 12, 0.3); }
+        .btn-danger:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(220, 38, 38, 0.3); }
+
+        /* 信息卡片：顶层概要信息展示 */
+        .info-card { background: #fff; border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+        .info-item { background: #f8fafc; border-radius: 8px; padding: 14px; }
+        .label { font-size: 12px; color: #64748b; font-weight: 500; margin-bottom: 4px; }
+        .value { font-size: 16px; font-weight: 600; color: #1e293b; }
+
+        /* 标签切换导航 */
+        .tabs-nav { display: flex; gap: 8px; margin: 16px 0; background: #fff; padding: 8px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
+        .tab-btn { padding: 10px 16px; border: none; border-radius: 8px; background: transparent; color: #64748b; font-weight: 500; cursor: pointer; }
+        .tab-btn.active { background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: #fff; }
+
+        /* 通用内容卡片：承载各标签内容 */
+        .content-card { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
+        .content-title { font-size: 18px; font-weight: 600; color: #1e293b; margin-bottom: 12px; }
+
+        /* 评分矩阵表格：边框、对齐、色块标签 */
+        .matrix { width: 100%; border-collapse: collapse; }
+        .matrix th, .matrix td { border: 1px solid #e5e7eb; padding: 10px; text-align: center; font-size: 14px; }
+        .pill { display: inline-block; padding: 4px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+        .pill-high { background: #fee2e2; color: #991b1b; }
+        .pill-med  { background: #fef3c7; color: #92400e; }
+        .pill-low  { background: #dcfce7; color: #166534; }
+
+        /* 响应式：在窄屏时隐藏侧栏，主区域占满 */
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); }
+            .main-content { margin-left: 0; }
+        }
+    </style>
+    <!-- 以上CSS均为结构与样式说明性注释，便于后续开发者快速理解布局与设计意图 -->
+    <!-- 界面设计宽度遵循1920px级别的宽屏规范（通过居中容器与最大宽度控制实现贴合） -->
+</head>
+<body>
+    <!-- 顶部导航：系统名称与副标题 -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">📋</div>
+                <div class="logo-text">
+                    <h1>网络安全管控系统</h1>
+                    <p>Network Security Management</p>
+                </div>
+            </div>
+            <div></div>
+        </div>
+    </header>
+
+    <!-- 左侧主导航：与全局风格一致 -->
+    <nav class="sidebar">
+        <ul class="nav-menu">
+            <li class="nav-item"><a class="nav-link" href="dashboard.html">📊 仪表板</a></li>
+            <li class="nav-item"><a class="nav-link" href="assets.html">🖥️ 资产管理</a></li>
+            <li class="nav-item"><a class="nav-link" href="training.html">📚 安全培训</a></li>
+            <li class="nav-item"><a class="nav-link" href="penetration.html">🔍 渗透测试</a></li>
+            <li class="nav-item"><a class="nav-link active" href="assessment.html">📋 安全评估</a></li>
+            <li class="nav-item"><a class="nav-link" href="incident.html">🚨 应急响应</a></li>
+            <li class="nav-item"><a class="nav-link" href="drill.html">🎯 应急演练</a></li>
+            <li class="nav-item"><a class="nav-link" href="settings.html">⚙️ 系统管理</a></li>
+        </ul>
+    </nav>
+
+    <!-- 主内容：页面标题与关键操作 -->
+    <main class="main-content">
+        <div class="page-header">
+            <div>
+                <div class="page-title">安全评估详情</div>
+                <div class="page-sub">评估范围、方法论、控制域、评分矩阵与整改建议</div>
+            </div>
+            <div>
+                <button class="btn btn-secondary" onclick="history.back()">← 返回列表</button>
+                <button class="btn btn-success" id="startBtn">▶ 开始评估</button>
+                <button class="btn btn-warning" id="pauseBtn" style="display:none;">⏸ 暂停评估</button>
+                <button class="btn btn-danger" id="stopBtn" style="display:none;">⏹ 停止评估</button>
+                <button class="btn btn-primary" onclick="window.location.href='assessment-report.html'">📊 生成报告</button>
+            </div>
+        </div>
+
+        <!-- 概要信息：评估目标、范围、标准等关键信息总览 -->
+        <section class="info-card">
+            <div class="info-grid">
+                <div class="info-item"><div class="label">评估名称</div><div class="value">Web应用安全评估</div></div>
+                <div class="info-item"><div class="label">评估对象</div><div class="value">www.example.com</div></div>
+                <div class="info-item"><div class="label">评估范围</div><div class="value">应用、数据库、主机、网络边界</div></div>
+                <div class="info-item"><div class="label">标准/框架</div><div class="value">ISO 27001 / 等保2.0 / OWASP ASVS</div></div>
+                <div class="info-item"><div class="label">开始时间</div><div class="value">2024-01-15 10:00</div></div>
+                <div class="info-item"><div class="label">负责人</div><div class="value">安全团队</div></div>
+            </div>
+        </section>
+
+        <!-- 标签导航：切换不同维度的评估内容 -->
+        <div class="tabs-nav">
+            <button class="tab-btn active" data-tab="scope">评估范围</button>
+            <button class="tab-btn" data-tab="method">方法论</button>
+            <button class="tab-btn" data-tab="domains">控制域</button>
+            <button class="tab-btn" data-tab="matrix">评分矩阵</button>
+            <button class="tab-btn" data-tab="remediation">整改建议</button>
+        </div>
+
+        <!-- 评估范围：覆盖到的层面与重点对象 -->
+        <section id="scope" class="content-card">
+            <div class="content-title">评估范围</div>
+            <ul style="margin-left: 18px">
+                <li>应用层：认证鉴权、会话管理、输入校验、敏感数据保护</li>
+                <li>数据层：数据库访问控制、备份与恢复、数据脱敏</li>
+                <li>主机层：补丁管理、恶意代码防护、基线加固</li>
+                <li>网络层：边界访问控制、流量监测、分段隔离</li>
+            </ul>
+        </section>
+
+        <!-- 评估方法论：参考标准与作业方法 -->
+        <section id="method" class="content-card" style="display: none;">
+            <div class="content-title">评估方法论</div>
+            <p>结合 <b>ISO 27005</b> 风险评估流程与 <b>NIST SP 800-53</b> 控制库，采用问卷、访谈、配置核查与证据抽样等方式开展评估。</p>
+            <ul style="margin-left: 18px">
+                <li>资产识别 → 威胁/脆弱性识别 → 影响评估 → 风险计算</li>
+                <li>控制匹配：将现状与控制要求对标，识别差距</li>
+                <li>形成改进项：整改建议、责任人、计划日期</li>
+            </ul>
+        </section>
+
+        <!-- 控制域覆盖：关键控制域现状摘要 -->
+        <section id="domains" class="content-card" style="display: none;">
+            <div class="content-title">控制域覆盖</div>
+            <div class="info-grid">
+                <div class="info-item"><div class="label">访问控制</div><div class="value">部分符合</div></div>
+                <div class="info-item"><div class="label">密码与密钥</div><div class="value">需改进</div></div>
+                <div class="info-item"><div class="label">日志与审计</div><div class="value">基本符合</div></div>
+                <div class="info-item"><div class="label">业务连续性</div><div class="value">良好</div></div>
+                <div class="info-item"><div class="label">变更配置</div><div class="value">需改进</div></div>
+                <div class="info-item"><div class="label">供应链安全</div><div class="value">部分符合</div></div>
+            </div>
+        </section>
+
+        <!-- 评分矩阵：按控制项给出状态与风险高低 -->
+        <section id="matrix" class="content-card" style="display: none;">
+            <div class="content-title">评分矩阵（示例）</div>
+            <table class="matrix">
+                <thead>
+                    <tr><th>控制项</th><th>状态</th><th>风险等级</th><th>备注</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>强制多因素认证</td><td>未实施</td><td><span class="pill pill-high">高</span></td><td>高风险账户暴露</td></tr>
+                    <tr><td>数据库最小权限</td><td>部分实施</td><td><span class="pill pill-med">中</span></td><td>存在共享账号</td></tr>
+                    <tr><td>敏感日志脱敏</td><td>已实施</td><td><span class="pill pill-low">低</span></td><td>符合要求</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 整改建议：优先级排序的改进清单 -->
+        <section id="remediation" class="content-card" style="display: none;">
+            <div class="content-title">整改建议</div>
+            <ol style="margin-left: 18px">
+                <li>优先上线 <b>MFA</b>，覆盖管理员与高权限角色</li>
+                <li>实施 <b>最小权限</b> 与 <b>账号分离</b>，清理共享凭据</li>
+                <li>完善 <b>日志集中与脱敏</b>，对关键操作建立审计告警</li>
+                <li>建立 <b>配置基线</b> 与 <b>变更流程</b>，纳入持续合规检查</li>
+            </ol>
+        </section>
+    </main>
+
+    <!-- 脚本：实现标签切换与交互逻辑 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.tab-btn');
+            const sections = ['scope','method','domains','matrix','remediation'].map(id => document.getElementById(id));
+
+            tabs.forEach(btn => btn.addEventListener('click', () => {
+                tabs.forEach(b => b.classList.remove('active')); // 清除其他标签的激活态
+                btn.classList.add('active');                     // 当前标签高亮
+                sections.forEach(s => s.style.display = 'none'); // 隐藏全部内容
+                const target = btn.dataset.tab;                  // 读取目标ID
+                document.getElementById(target).style.display = 'block'; // 显示目标内容
+            }));
+
+            // 评估状态管理
+            let assessmentState = 'pending'; // pending, running, paused, completed
+            const startBtn = document.getElementById('startBtn');
+            const pauseBtn = document.getElementById('pauseBtn');
+            const stopBtn = document.getElementById('stopBtn');
+
+            // 开始评估
+            startBtn.addEventListener('click', () => {
+                if (confirm('确定要开始评估吗？')) {
+                    assessmentState = 'running';
+                    startBtn.style.display = 'none';
+                    pauseBtn.style.display = 'inline-flex';
+                    stopBtn.style.display = 'inline-flex';
+                    alert('评估已开始！');
+                }
+            });
+
+            // 暂停评估
+            pauseBtn.addEventListener('click', () => {
+                if (confirm('确定要暂停评估吗？')) {
+                    assessmentState = 'paused';
+                    pauseBtn.innerHTML = '▶ 继续评估';
+                    pauseBtn.classList.remove('btn-warning');
+                    pauseBtn.classList.add('btn-success');
+                    alert('评估已暂停！');
+                }
+            });
+
+            // 继续评估（暂停状态下的继续）
+            pauseBtn.addEventListener('click', () => {
+                if (assessmentState === 'paused') {
+                    if (confirm('确定要继续评估吗？')) {
+                        assessmentState = 'running';
+                        pauseBtn.innerHTML = '⏸ 暂停评估';
+                        pauseBtn.classList.remove('btn-success');
+                        pauseBtn.classList.add('btn-warning');
+                        alert('评估已继续！');
+                    }
+                }
+            });
+
+            // 停止评估
+            stopBtn.addEventListener('click', () => {
+                if (confirm('确定要停止评估吗？此操作不可撤销！')) {
+                    assessmentState = 'completed';
+                    startBtn.style.display = 'none';
+                    pauseBtn.style.display = 'none';
+                    stopBtn.style.display = 'none';
+                    alert('评估已停止！');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

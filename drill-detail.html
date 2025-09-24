@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网络安全管控系统 - 演练详情</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.6; }
+        .header { background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: white; padding: 0 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: fixed; top: 0; left: 0; right: 0; z-index: 1000; }
+        .header-content { display: flex; justify-content: space-between; align-items: center; height: 60px; max-width: 1920px; margin: 0 auto; }
+        .logo { display: flex; align-items: center; gap: 12px; }
+        .logo-icon { width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+        .sidebar { position: fixed; left: 0; top: 60px; width: 250px; height: calc(100vh - 60px); background: #fff; box-shadow: 2px 0 10px rgba(0,0,0,0.1); overflow-y: auto; z-index: 999; }
+        .nav-menu { list-style: none; padding: 20px 0; }
+        .nav-link { display: flex; align-items: center; gap: 12px; padding: 12px 20px; color: #64748b; text-decoration: none; border-left: 3px solid transparent; transition: all .3s ease; }
+        .nav-link:hover { background: #f1f5f9; color: #1e3a8a; border-left-color: #3b82f6; }
+        .nav-link.active { background: #eff6ff; color: #1e3a8a; border-left-color: #1e3a8a; font-weight: 600; }
+        .main-content { margin-left: 250px; margin-top: 60px; padding: 30px; min-height: calc(100vh - 60px); }
+        .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        .page-title { font-size: 28px; font-weight: 700; }
+        .btn { padding: 10px 16px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: .2s; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-primary { background: linear-gradient(135deg,#1e3a8a,#3b82f6); color: #fff; }
+        .btn-secondary { background: #fff; color: #64748b; border: 1px solid #d1d5db; }
+        .card { background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(0,0,0,.05); border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+        .card-title { font-size: 18px; font-weight: 600; margin-bottom: 12px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 14px; }
+        .item { background: #f8fafc; border-radius: 8px; padding: 12px; }
+        .label { font-size: 12px; color: #64748b; margin-bottom: 4px; }
+        .value { font-size: 16px; font-weight: 600; color: #1e293b; }
+        .timeline { position: relative; padding-left: 18px; }
+        .timeline-item { position: relative; margin: 10px 0 10px 6px; padding-left: 12px; }
+        .timeline-item::before { content: ""; position: absolute; left: -12px; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: #3b82f6; }
+        .timeline-item::after { content: ""; position: absolute; left: -9px; top: 22px; width: 2px; height: calc(100% - 22px); background: #e5e7eb; }
+        .kpi { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 12px; }
+        .kpi-item { background: #f8fafc; border-left: 4px solid #3b82f6; border-radius: 8px; padding: 12px; text-align: center; }
+        .kpi-num { font-size: 22px; font-weight: 700; }
+        .kpi-lbl { font-size: 12px; color: #64748b; }
+        .list { margin-left: 18px; }
+        @media(max-width:768px){ .sidebar{transform:translateX(-100%)} .main-content{margin-left:0} }
+    </style>
+    </head>
+    <body>
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">🎯</div>
+                    <div>
+                        <div style="font-weight:700;font-size:20px;">网络安全管控系统</div>
+                        <div style="font-size:12px;opacity:.85;">Network Security Management</div>
+                    </div>
+                </div>
+                <div></div>
+            </div>
+        </header>
+        <nav class="sidebar">
+            <ul class="nav-menu">
+                <li><a class="nav-link" href="dashboard.html">📊 仪表板</a></li>
+                <li><a class="nav-link" href="assets.html">🖥️ 资产管理</a></li>
+                <li><a class="nav-link" href="training.html">📚 安全培训</a></li>
+                <li><a class="nav-link" href="penetration.html">🔍 渗透测试</a></li>
+                <li><a class="nav-link" href="assessment.html">📋 安全评估</a></li>
+                <li><a class="nav-link" href="incident.html">🚨 应急响应</a></li>
+                <li><a class="nav-link active" href="drill.html">🎯 应急演练</a></li>
+                <li><a class="nav-link" href="settings.html">⚙️ 系统管理</a></li>
+            </ul>
+        </nav>
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <div class="page-title">演练详情 - 恶意软件清除演练</div>
+                    <div style="color:#64748b">演练编号 DR-2024-015 • 状态：已完成</div>
+                </div>
+                <div>
+                    <button class="btn btn-secondary" onclick="history.back()">← 返回</button>
+                    <button class="btn btn-success" id="startBtn">▶ 开始演练</button>
+                    <button class="btn btn-danger" id="stopBtn">■ 停止演练</button>
+                    <button class="btn btn-primary" onclick="window.location.href='drill-report.html'">📄 查看报告</button>
+                </div>
+            </div>
+
+            <section class="card">
+                <div class="card-title">基本信息</div>
+                <div class="grid">
+                    <div class="item"><div class="label">演练名称</div><div class="value">恶意软件清除演练</div></div>
+                    <div class="item"><div class="label">演练类型</div><div class="value">恶意软件防护</div></div>
+                    <div class="item"><div class="label">执行时间</div><div class="value">2024-01-15 09:00 - 10:00</div></div>
+                    <div class="item"><div class="label">持续时长</div><div class="value">1小时</div></div>
+                    <div class="item"><div class="label">负责人</div><div class="value">安全经理 - 张三</div></div>
+                    <div class="item"><div class="label">参与人员</div><div class="value">李四、王五、赵六 等 15人</div></div>
+                    <div class="item"><div class="label">涉及范围</div><div class="value">办公网部分终端、文件服务器</div></div>
+                    <div class="item"><div class="label">地点</div><div class="value">总部A栋-信息中心</div></div>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-title">执行流程与时间线</div>
+                <div class="timeline">
+                    <div class="timeline-item"><strong>09:00</strong> 发现告警：EDR检测到可疑进程行为，SOC启动事件记录</div>
+                    <div class="timeline-item"><strong>09:05</strong> 通知与分派：安全经理下发处置任务，技术组集合</div>
+                    <div class="timeline-item"><strong>09:15</strong> 隔离处置：隔离感染终端，阻断恶意域名与IP</div>
+                    <div class="timeline-item"><strong>09:30</strong> 清除与修复：查杀恶意文件，修复启动项与注册表</div>
+                    <div class="timeline-item"><strong>09:45</strong> 恢复验证：恢复网络接入，监控回归正常</div>
+                    <div class="timeline-item"><strong>10:00</strong> 复盘记录：收集证据，输出演练小结</div>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-title">任务分工</div>
+                <div class="grid">
+                    <div class="item"><div class="label">总协调</div><div class="value">张三</div></div>
+                    <div class="item"><div class="label">终端处置</div><div class="value">李四、王五</div></div>
+                    <div class="item"><div class="label">网络封堵</div><div class="value">周七</div></div>
+                    <div class="item"><div class="label">取证记录</div><div class="value">赵六</div></div>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-title">关键KPI达成</div>
+                <div class="kpi">
+                    <div class="kpi-item"><div class="kpi-num">6 分钟</div><div class="kpi-lbl">告警确认时间</div></div>
+                    <div class="kpi-item"><div class="kpi-num">15 分钟</div><div class="kpi-lbl">响应启动时间</div></div>
+                    <div class="kpi-item"><div class="kpi-num">60 分钟</div><div class="kpi-lbl">完全恢复时间</div></div>
+                    <div class="kpi-item"><div class="kpi-num">95 分</div><div class="kpi-lbl">综合得分</div></div>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-title">问题与改进项</div>
+                <ul class="list">
+                    <li>部分终端补丁滞后，建议启用强制更新窗口；责任人：李四，截止：2周内</li>
+                    <li>与运维通知流程不清晰，更新应急通讯录；责任人：赵六，截止：1周内</li>
+                    <li>提升EDR规则灵敏度，优化误报处理流程；责任人：王五，截止：3周内</li>
+                </ul>
+            </section>
+
+            <section class="card">
+                <div class="card-title">附件与证据</div>
+                <ul class="list">
+                    <li>告警截图与EDR日志（PDF）</li>
+                    <li>隔离策略与防火墙变更记录（CSV）</li>
+                    <li>终端体检报告与修复清单（DOCX）</li>
+                </ul>
+            </section>
+        </main>
+        <script>
+            document.addEventListener('DOMContentLoaded',()=>{
+                const startBtn=document.getElementById('startBtn');
+                const stopBtn=document.getElementById('stopBtn');
+                startBtn.addEventListener('click',()=>{ alert('演练已开始'); });
+                stopBtn.addEventListener('click',()=>{ alert('演练已停止'); });
+            });
+        </script>
+    </body>
+    </html>
+

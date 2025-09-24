@@ -1,0 +1,85 @@
+/* Common UI theme for Network Security Management System */
+
+:root{
+  --nsm-bg:#f8fafc;
+  --nsm-text:#1e293b;
+  --nsm-muted:#64748b;
+  --nsm-border:#e2e8f0;
+  --nsm-card:#ffffff;
+  --nsm-primary:#1e3a8a;
+  --nsm-primary-2:#3b82f6;
+  --nsm-success:#10b981;
+  --nsm-danger:#ef4444;
+  --nsm-warning:#f59e0b;
+  --nsm-info:#06b6d4;
+  --nsm-radius:12px;
+  --nsm-shadow:0 2px 10px rgba(0,0,0,.06);
+  --nsm-shadow-lg:0 12px 30px rgba(0,0,0,.12);
+}
+
+html,body{background:var(--nsm-bg);color:var(--nsm-text)}
+
+/* Cards */
+.card, .stat-card, .chart-card, .drill-plans, .drill-history, .devices-table, .recent-assessments, .incidents-section,
+.vulnerability-stats, .vulnerability-details, .executive-summary, .report-header, .assessment-grid .assessment-card{
+  background:var(--nsm-card) !important;
+  border:1px solid var(--nsm-border) !important;
+  border-radius:var(--nsm-radius) !important;
+  box-shadow:var(--nsm-shadow) !important;
+}
+
+/* Buttons */
+.btn{border-radius:8px !important;font-weight:600 !important}
+.btn-primary{background:linear-gradient(135deg,var(--nsm-primary),var(--nsm-primary-2)) !important;color:#fff !important;border:none !important}
+.btn-secondary{background:#fff !important;color:var(--nsm-muted) !important;border:1px solid #d1d5db !important}
+.btn-success{background:linear-gradient(135deg,#059669,var(--nsm-success)) !important;color:#fff !important;border:none !important}
+.btn-danger{background:linear-gradient(135deg,#dc2626,var(--nsm-danger)) !important;color:#fff !important;border:none !important}
+.btn-warning{background:linear-gradient(135deg,#ea580c,#f97316) !important;color:#fff !important;border:none !important}
+
+/* Tables */
+table{border-collapse:collapse}
+th{background:#f8fafc !important;color:#374151 !important}
+th,td{border-bottom:1px solid #f1f5f9 !important}
+
+/* Badges/Statuses */
+.task-status,.assessment-status,.device-status,.drill-score{
+  border-radius:6px !important;
+}
+
+/* Titles */
+.page-title{letter-spacing:.2px}
+.section-title,.chart-title,.table-title{letter-spacing:.2px}
+
+/* Hover elevations */
+.stat-card:hover,.assessment-card:hover,.vuln-card:hover,.action-card:hover{
+  transform: translateY(-2px);
+  box-shadow: var(--nsm-shadow-lg) !important;
+}
+
+/* Inputs */
+input,select,textarea{border-radius:8px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--nsm-primary-2);box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+
+/* Header and Sidebar refinements */
+.header{box-shadow:var(--nsm-shadow) !important}
+.sidebar{box-shadow:2px 0 10px rgba(0,0,0,.06) !important}
+
+/* Utilities */
+.muted{color:var(--nsm-muted)}
+.divider{height:1px;background:var(--nsm-border);margin:12px 0}
+
+/* Sidebar toggle (mobile/compact) */
+.sidebar-toggle{display:none;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;border:1px solid #ffffff33;background:transparent;color:#fff;cursor:pointer}
+.sidebar-toggle:hover{background:#ffffff1a}
+
+/* When sidebar hidden */
+body.sidebar-hidden .sidebar{transform:translateX(-100%)}
+body.sidebar-hidden .main-content{margin-left:0}
+
+@media (max-width: 768px){
+  .sidebar{transform:translateX(-100%);transition:transform .3s ease}
+  .sidebar-toggle{display:flex}
+}
+
+
+

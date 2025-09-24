@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>设备安全报告</title>
+    <link rel="stylesheet" href="assets/css/common.css">
+    <style>
+        .container{max-width:1200px;margin:80px auto 40px;padding:0 24px}
+        .header{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;padding:0 20px;position:fixed;top:0;left:0;right:0;height:60px;display:flex;align-items:center;z-index:1000}
+        .card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.05);padding:20px;margin-bottom:16px}
+        .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+        .meta{background:#f8fafc;border-radius:8px;padding:12px;text-align:center}
+        .actions{display:flex;gap:8px;justify-content:flex-end;margin-bottom:12px}
+    </style>
+</head>
+<body>
+    <div class="header">设备安全报告</div>
+    <main class="container">
+        <div class="actions">
+            <button class="btn btn-secondary" onclick="history.back()">← 返回</button>
+            <button class="btn btn-primary" onclick="alert('正在生成PDF')">导出PDF</button>
+        </div>
+        <section class="card">
+            <h2 class="section-title">设备信息</h2>
+            <div class="grid" id="meta"></div>
+        </section>
+        <section class="card">
+            <h2 class="section-title">风险概览</h2>
+            <div class="grid">
+                <div class="meta"><div class="muted">严重漏洞</div><div id="r1">1</div></div>
+                <div class="meta"><div class="muted">高危漏洞</div><div id="r2">2</div></div>
+                <div class="meta"><div class="muted">中危漏洞</div><div id="r3">3</div></div>
+                <div class="meta"><div class="muted">低危漏洞</div><div id="r4">4</div></div>
+            </div>
+        </section>
+        <section class="card">
+            <h2 class="section-title">建议与整改</h2>
+            <ul>
+                <li>及时修复严重与高危漏洞，限制服务暴露面。</li>
+                <li>加强口令策略与多因素认证。</li>
+                <li>启用日志审计并定期复核。</li>
+            </ul>
+        </section>
+    </main>
+    <script>
+        const params = new URLSearchParams(location.search);
+        const meta = document.getElementById('meta');
+        const fields = [
+            ['设备名称','name'],['IP地址','ip'],['MAC地址','mac'],['设备类型','type']
+        ];
+        fields.forEach(([label,key])=>{
+            const div = document.createElement('div');
+            div.className='meta';
+            div.innerHTML = `<div class="muted">${label}</div><div>${params.get(key)||'-'}</div>`;
+            meta.appendChild(div);
+        });
+    </script>
+</body>
+</html>
+
+
